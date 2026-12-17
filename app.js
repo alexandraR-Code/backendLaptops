@@ -26,6 +26,12 @@ app.get("/laptops/:id", (req, res)=>{
     res.json(laptopEncontrada);
 });
 
+app.get("/laptops", (req, res)=>{
+    console.log("Consultar todos los datos");
+    res.send(laptops);
+
+})
+
 
 app.listen(port, ()=>{
     console.log("Servidor iniciado correctamnete en el puerto: " +port);
