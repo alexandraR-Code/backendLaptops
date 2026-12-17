@@ -13,6 +13,9 @@ app.use(express.json());
 
 app.post("/laptops", (req, res)=>{
     console.log("Ingresa a creacion de objeto Laptop");
+    if(!req.body.marca || !req.body.mdelo || !req.body.procesador){
+        return res.status(400).send("faltas datos");
+    }
     req.body.id = siguienteId++;
     laptops.push(req.body);
     res.send(req.body);
@@ -22,14 +25,22 @@ app.get("/laptops/:id", (req, res)=>{
     const id = req.params.id;
     console.log("Consultar Laptop por Id");
     const laptopEncontrada = laptops.find((laptop) => laptop.id == id);
-    console.log(laptopEncontrada);
-    res.json(laptopEncontrada);
+    if(laptopEncontrada){
+        res.send(laptopEncontrada);
+    }else{
+        return res.status(404).json({"Mensaje": "Lapto no encontrada"});
+
+    }
+    
 });
 
 app.get("/laptops", (req, res)=>{
     console.log("Consultar todos los datos");
+    console.log(req.body);
     res.send(laptops);
-
+    if(laptops.length === 0){
+        res.status(404).send("No hay laptops registradas");
+    }
 })
 
 
